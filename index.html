@@ -1,0 +1,1555 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Future Center — Schedule Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f3f6f3;
+            --surface: #ffffff;
+            --surface-2: #eef4ee;
+            --primary: #1f4d3d;
+            --primary-light: #4f7f68;
+            --primary-pale: #e3ede6;
+            --accent: #c98a4b;
+            --accent-pale: #f6e6d2;
+            --danger: #c0495b;
+            --danger-pale: #f7e3e5;
+            --success: #3f8f5f;
+            --success-pale: #e1f0e6;
+            --text: #1e2b26;
+            --muted: #6b7d75;
+            --border: #dde6de;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-sm: 9px;
+            --shadow: 0 4px 18px rgba(31,77,61,0.08);
+            --shadow-lift: 0 10px 30px rgba(31,77,61,0.16);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter',system-ui,sans-serif;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, .display {
+            font-family: 'Fraunces',Georgia,serif;
+            color: var(--primary);
+            letter-spacing: -0.01em;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        input, select {
+            font-family: inherit;
+        }
+
+        /* ---------- App shell ---------- */
+        #app {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px 60px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 22px 0 18px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+            .brand h1 {
+                font-size: 26px;
+                margin: 0;
+                font-weight: 600;
+            }
+
+            .brand .tag {
+                font-size: 12.5px;
+                color: var(--muted);
+                margin-top: -2px;
+                letter-spacing: .02em;
+            }
+
+        .leaf-mark {
+            width: 38px;
+            height: 38px;
+            flex: 0 0 auto;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn {
+            border: none;
+            border-radius: var(--radius-sm);
+            padding: 10px 18px;
+            font-size: 14.5px;
+            font-weight: 600;
+            transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+            .btn:active {
+                transform: scale(0.97);
+            }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+
+            .btn-primary:hover {
+                background: #183f32;
+                box-shadow: var(--shadow);
+            }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--primary);
+            border: 1.5px solid var(--border);
+        }
+
+            .btn-ghost:hover {
+                background: var(--surface-2);
+            }
+
+        .btn-accent {
+            background: var(--accent);
+            color: #fff;
+        }
+
+            .btn-accent:hover {
+                background: #b57a3e;
+                box-shadow: var(--shadow);
+            }
+
+        .btn-danger {
+            background: transparent;
+            color: var(--danger);
+            border: 1.5px solid var(--danger-pale);
+        }
+
+            .btn-danger:hover {
+                background: var(--danger-pale);
+            }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 13px;
+            border-radius: 8px;
+        }
+
+        .view {
+            display: none;
+            animation: fadeIn .35s ease;
+        }
+
+            .view.active {
+                display: block;
+            }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ---------- Home ---------- */
+        .home-hero {
+            position: relative;
+            padding: 48px 8px 8px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+            .home-hero h1 {
+                font-size: 40px;
+                margin: 0 0 8px;
+            }
+
+            .home-hero p {
+                color: var(--muted);
+                font-size: 16px;
+                max-width: 520px;
+                margin: 0 auto;
+            }
+
+        .home-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 26px;
+            margin-top: 42px;
+        }
+
+        .home-card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 38px 32px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            text-align: left;
+            transition: transform .2s ease, box-shadow .2s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+            .home-card:hover {
+                transform: translateY(-4px);
+                box-shadow: var(--shadow-lift);
+            }
+
+            .home-card .icon {
+                width: 52px;
+                height: 52px;
+                border-radius: 14px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: var(--primary-pale);
+                color: var(--primary);
+            }
+
+            .home-card h2 {
+                margin: 0;
+                font-size: 23px;
+            }
+
+            .home-card p {
+                margin: 0;
+                color: var(--muted);
+                font-size: 14.5px;
+                line-height: 1.5;
+            }
+
+            .home-card .go {
+                color: var(--accent);
+                font-weight: 600;
+                font-size: 14px;
+                margin-top: 4px;
+            }
+
+        /* ---------- Section headers ---------- */
+        .section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 34px 0 16px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+            .section-head h2 {
+                margin: 0;
+                font-size: 22px;
+            }
+
+            .section-head .sub {
+                color: var(--muted);
+                font-size: 13.5px;
+                margin-top: 2px;
+            }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            background: var(--surface-2);
+            padding: 5px;
+            border-radius: 12px;
+            width: fit-content;
+            margin-bottom: 22px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 9px 20px;
+            border-radius: 9px;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+            .tab-btn.active {
+                background: var(--surface);
+                color: var(--primary);
+                box-shadow: 0 2px 6px rgba(0,0,0,.06);
+            }
+
+        .panel {
+            display: none;
+        }
+
+            .panel.active {
+                display: block;
+                animation: fadeIn .3s ease;
+            }
+
+        /* ---------- Forms ---------- */
+        .form-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 26px 28px;
+            box-shadow: var(--shadow);
+            margin-bottom: 26px;
+        }
+
+            .form-card h3 {
+                margin: 0 0 18px;
+                font-size: 17px;
+            }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+            .field.full {
+                grid-column: 1/-1;
+            }
+
+            .field label {
+                font-size: 12.5px;
+                font-weight: 600;
+                color: var(--muted);
+                text-transform: uppercase;
+                letter-spacing: .04em;
+            }
+
+            .field input[type=text], .field input[type=time], .field input[type=number] {
+                padding: 10px 12px;
+                border: 1.5px solid var(--border);
+                border-radius: 10px;
+                font-size: 14.5px;
+                background: var(--bg);
+                transition: border-color .15s ease;
+            }
+
+            .field input:focus, .field select:focus {
+                outline: none;
+                border-color: var(--primary-light);
+            }
+
+        .chip-select {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .chip {
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1.5px solid var(--border);
+            font-size: 13.5px;
+            background: var(--bg);
+            color: var(--text);
+            user-select: none;
+            transition: all .15s ease;
+        }
+
+            .chip.selected {
+                background: var(--primary);
+                border-color: var(--primary);
+                color: #fff;
+            }
+
+            .chip.locked {
+                background: var(--primary-pale);
+                border-color: var(--primary-pale);
+                color: var(--primary);
+                cursor: default;
+            }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        /* ---------- Lists ---------- */
+        .people-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill,minmax(250px,1fr));
+            gap: 14px;
+        }
+
+        .person-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 16px 18px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+            .person-card .pname {
+                font-weight: 700;
+                font-size: 15.5px;
+                color: var(--primary);
+                margin: 0 0 4px;
+                font-family: 'Fraunces',serif;
+            }
+
+            .person-card .phours {
+                font-size: 12.5px;
+                color: var(--muted);
+                margin-bottom: 8px;
+            }
+
+            .person-card .ptags {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+
+        .tag {
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: var(--primary-pale);
+            color: var(--primary);
+        }
+
+            .tag.trainee-tag {
+                background: var(--accent-pale);
+                color: #8a5a26;
+            }
+
+        .card-actions {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            display: flex;
+            gap: 6px;
+        }
+
+        .icon-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            border: none;
+            background: var(--surface-2);
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+        }
+
+            .icon-btn:hover {
+                background: var(--danger-pale);
+                color: var(--danger);
+            }
+
+        .empty-note {
+            color: var(--muted);
+            font-size: 14px;
+            padding: 22px;
+            text-align: center;
+            border: 1.5px dashed var(--border);
+            border-radius: var(--radius-md);
+        }
+
+        /* ---------- Waiting children ---------- */
+        .waiting-wrap {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            padding: 6px 2px 16px;
+        }
+
+        .child-card {
+            min-width: 220px;
+            flex: 0 0 auto;
+            background: var(--surface);
+            border-radius: var(--radius-md);
+            border: 1.5px solid var(--border);
+            padding: 16px 16px 14px;
+            box-shadow: var(--shadow);
+            cursor: grab;
+            transition: transform .15s ease, box-shadow .15s ease;
+            border-left: 5px solid var(--muted);
+        }
+
+            .child-card.status-pending {
+                border-left-color: #9aa8a1;
+            }
+
+            .child-card.status-progress {
+                border-left-color: var(--danger);
+            }
+
+            .child-card.status-done {
+                border-left-color: var(--success);
+            }
+
+            .child-card:active {
+                cursor: grabbing;
+            }
+
+            .child-card:hover {
+                transform: translateY(-3px);
+                box-shadow: var(--shadow-lift);
+            }
+
+            .child-card.dragging {
+                opacity: .4;
+            }
+
+            .child-card .cname {
+                font-weight: 700;
+                font-size: 16px;
+                margin: 0 0 6px;
+                font-family: 'Fraunces',serif;
+                color: var(--primary);
+            }
+
+            .child-card .cspecs {
+                font-size: 12.5px;
+                color: var(--muted);
+                margin-bottom: 8px;
+                line-height: 1.4;
+            }
+
+            .child-card .crow {
+                display: flex;
+                justify-content: space-between;
+                font-size: 12.5px;
+                margin-bottom: 4px;
+            }
+
+                .child-card .crow b {
+                    color: var(--text);
+                }
+
+        .status-pill {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: .03em;
+        }
+
+        .status-pending .status-pill {
+            background: #eef1ef;
+            color: #5c6b63;
+        }
+
+        .status-progress .status-pill {
+            background: var(--danger-pale);
+            color: var(--danger);
+        }
+
+        .status-done .status-pill {
+            background: var(--success-pale);
+            color: var(--success);
+        }
+
+        .remove-child {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+
+        .child-card {
+            position: relative;
+        }
+
+        /* ---------- Schedule grid ---------- */
+        .grid-wrap {
+            overflow: auto;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            background: var(--surface);
+        }
+
+        table.sched {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 760px;
+        }
+
+            table.sched th, table.sched td {
+                border: 1px solid var(--border);
+                padding: 0;
+            }
+
+            table.sched thead th {
+                position: sticky;
+                top: 0;
+                background: var(--primary);
+                color: #fff;
+                z-index: 2;
+                padding: 12px 10px;
+                font-size: 13px;
+                font-weight: 600;
+                white-space: nowrap;
+            }
+
+                table.sched thead th.time-col {
+                    background: var(--primary);
+                    left: 0;
+                    z-index: 3;
+                }
+
+                table.sched thead th .role-label {
+                    display: block;
+                    font-size: 10px;
+                    opacity: .75;
+                    font-weight: 500;
+                    text-transform: uppercase;
+                    letter-spacing: .05em;
+                }
+
+            table.sched td.time-cell {
+                position: sticky;
+                left: 0;
+                background: var(--surface-2);
+                font-weight: 700;
+                font-size: 13px;
+                color: var(--primary);
+                padding: 14px 12px;
+                white-space: nowrap;
+                z-index: 1;
+            }
+
+        td.slot-cell {
+            width: 170px;
+            height: 74px;
+            vertical-align: top;
+            padding: 6px;
+            transition: background .15s ease;
+        }
+
+            td.slot-cell.dragover {
+                background: var(--accent-pale);
+            }
+
+            td.slot-cell.unavailable {
+                background: repeating-linear-gradient(45deg,#f4f4f4,#f4f4f4 8px,#ececec 8px,#ececec 16px);
+            }
+
+        .slot-empty {
+            height: 100%;
+            min-height: 58px;
+            border: 1.5px dashed var(--border);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #b7c2bb;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .slot-filled {
+            height: 100%;
+            border-radius: 10px;
+            padding: 8px 10px;
+            color: #fff;
+            font-size: 12px;
+            line-height: 1.35;
+            background: var(--primary);
+            cursor: pointer;
+            position: relative;
+            box-shadow: 0 2px 6px rgba(0,0,0,.12);
+        }
+
+            .slot-filled b {
+                display: block;
+                font-size: 13px;
+                margin-bottom: 2px;
+                font-family: 'Fraunces',serif;
+            }
+
+            .slot-filled .spec-line {
+                opacity: .9;
+            }
+
+            .slot-filled .rm {
+                position: absolute;
+                top: 4px;
+                right: 6px;
+                font-size: 11px;
+                opacity: .7;
+            }
+
+            .slot-filled:hover {
+                opacity: .92;
+            }
+
+        /* ---------- Modal ---------- */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(20,30,25,.45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+        }
+
+            .overlay.show {
+                display: flex;
+            }
+
+        .modal {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 26px 26px;
+            width: 340px;
+            box-shadow: var(--shadow-lift);
+        }
+
+            .modal h3 {
+                margin: 0 0 14px;
+                font-size: 17px;
+            }
+
+            .modal .chip-select {
+                margin-bottom: 18px;
+            }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 26px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: #fff;
+            padding: 12px 22px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: var(--shadow-lift);
+            z-index: 80;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .25s ease, transform .25s ease;
+        }
+
+            .toast.show {
+                opacity: 1;
+                transform: translateX(-50%) translateY(-6px);
+            }
+
+        /* ---------- Print ---------- */
+        #printArea {
+            display: none;
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+
+            #printArea, #printArea * {
+                visibility: visible;
+            }
+
+            #printArea {
+                display: block;
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                padding: 20px;
+            }
+
+                #printArea h1 {
+                    font-size: 22px;
+                    margin-bottom: 2px;
+                }
+
+                #printArea .pdate {
+                    color: #555;
+                    font-size: 13px;
+                    margin-bottom: 18px;
+                }
+
+                #printArea table {
+                    width: 100%;
+                    border-collapse: collapse;
+                }
+
+                #printArea th, #printArea td {
+                    border: 1px solid #999;
+                    padding: 6px 8px;
+                    font-size: 12px;
+                    text-align: left;
+                }
+
+                #printArea th {
+                    background: #eee;
+                }
+        }
+
+        @media (max-width:820px) {
+            .home-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            #app {
+                padding: 0 16px 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+
+        <div class="topbar">
+            <div class="brand">
+                <svg class="leaf-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M24 4C12 4 8 16 8 24c0 11 7 20 16 20s16-9 16-20c0-8-4-20-16-20Z" fill="#e3ede6" stroke="#1f4d3d" stroke-width="2" />
+                    <path d="M24 8v32M24 14c-5 2-9 6-9 6M24 22c6 2 10 6 10 6M24 30c-5 1-8 4-8 4" stroke="#1f4d3d" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+                <div>
+                    <h1>Future Center</h1>
+                    <div class="tag">Therapy scheduling, made calm</div>
+                </div>
+            </div>
+            <div class="nav-actions" id="navActions"></div>
+        </div>
+
+        <!-- HOME -->
+        <div class="view active" id="view-home">
+            <div class="home-hero">
+                <h1 class="display">Where every session finds its place</h1>
+                <p>Manage your specialists, trainees and children — then build the day's schedule with a simple drag and drop.</p>
+            </div>
+            <div class="home-grid">
+                <div class="home-card" onclick="goTo('centerData')">
+                    <div class="icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 12c2.7 0 4.9-2.2 4.9-4.9S14.7 2.2 12 2.2 7.1 4.4 7.1 7.1 9.3 12 12 12Z" stroke="currentColor" stroke-width="1.7" /><path d="M4 21.5c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="currentColor" stroke-width="1.7" /></svg>
+                    </div>
+                    <h2>Center Data</h2>
+                    <p>Add and manage the specialists and trainees who will appear in the schedule — their names, working hours and specialties.</p>
+                    <span class="go">Manage people →</span>
+                </div>
+                <div class="home-card" onclick="goTo('schedule')">
+                    <div class="icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="17" rx="3" stroke="currentColor" stroke-width="1.7" /><path d="M3 9h18M8 2.5v3M16 2.5v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+                    </div>
+                    <h2>Create Schedule</h2>
+                    <p>Add children, see them waiting to be placed, then drag each one into the board to build today's therapy schedule.</p>
+                    <span class="go">Build schedule →</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- CENTER DATA -->
+        <div class="view" id="view-centerData">
+            <div class="section-head">
+                <div><h2>Center Data</h2><div class="sub">Add the people who will appear in the schedule.</div></div>
+            </div>
+            <div class="tabs">
+                <button class="tab-btn active" data-panel="panel-specialists" onclick="switchTab(this)">Specialists</button>
+                <button class="tab-btn" data-panel="panel-trainees" onclick="switchTab(this)">Trainees</button>
+            </div>
+
+            <div class="panel active" id="panel-specialists">
+                <div class="form-card">
+                    <h3 id="specFormTitle">Add a specialist</h3>
+                    <div class="form-grid">
+                        <div class="field"><label>Name</label><input type="text" id="specName" placeholder="e.g. Dr. Sara"></div>
+                        <div class="field">
+                            <label>Working hours</label>
+                            <div style="display:flex;gap:8px;align-items:center;">
+                                <input type="time" id="specStart" value="16:00" style="flex:1">
+                                <span style="color:var(--muted)">to</span>
+                                <input type="time" id="specEnd" value="22:00" style="flex:1">
+                            </div>
+                        </div>
+                        <div class="field full">
+                            <label>Specialties</label>
+                            <div class="chip-select" id="specChips"></div>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-ghost" id="specCancelBtn" style="display:none" onclick="cancelSpecEdit()">Cancel</button>
+                        <button class="btn btn-primary" onclick="saveSpecialist()">Save specialist</button>
+                    </div>
+                </div>
+                <div class="people-list" id="specialistsList"></div>
+            </div>
+
+            <div class="panel" id="panel-trainees">
+                <div class="form-card">
+                    <h3 id="trainFormTitle">Add a trainee</h3>
+                    <div class="form-grid">
+                        <div class="field"><label>Name</label><input type="text" id="trainName" placeholder="e.g. Trainee Ahmed"></div>
+                        <div class="field">
+                            <label>Working hours</label>
+                            <div style="display:flex;gap:8px;align-items:center;">
+                                <input type="time" id="trainStart" value="16:00" style="flex:1">
+                                <span style="color:var(--muted)">to</span>
+                                <input type="time" id="trainEnd" value="22:00" style="flex:1">
+                            </div>
+                        </div>
+                        <div class="field full">
+                            <label>Specialty</label>
+                            <div class="chip-select"><span class="chip locked">Psychology</span></div>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-ghost" id="trainCancelBtn" style="display:none" onclick="cancelTrainEdit()">Cancel</button>
+                        <button class="btn btn-primary" onclick="saveTrainee()">Save trainee</button>
+                    </div>
+                </div>
+                <div class="people-list" id="traineesList"></div>
+            </div>
+        </div>
+
+        <!-- SCHEDULE -->
+        <div class="view" id="view-schedule">
+            <div class="section-head">
+                <div><h2>Create Schedule</h2><div class="sub">Add children, then drag them into the board below.</div></div>
+                <button class="btn btn-accent" onclick="printSchedule()">🖨 Print Schedule PDF</button>
+            </div>
+
+            <div class="form-card">
+                <h3 id="childFormTitle">Add a child</h3>
+                <div class="form-grid">
+                    <div class="field"><label>Child name</label><input type="text" id="childName" placeholder="e.g. Ahmed"></div>
+                    <div class="field"><label>Number of sessions</label><input type="number" id="childSessions" min="1" value="1"></div>
+                    <div class="field"><label>Suitable starting time</label><input type="time" id="childStart" value="17:00"></div>
+                    <div class="field"><label>Availability</label><div id="childAvailPreview" style="padding-top:8px;color:var(--muted);font-size:13.5px;">—</div></div>
+                    <div class="field full"><label>Required specialties</label><div class="chip-select" id="childChips"></div></div>
+                </div>
+                <div class="form-actions">
+                    <button class="btn btn-ghost" id="childCancelBtn" style="display:none" onclick="cancelChildEdit()">Cancel</button>
+                    <button class="btn btn-primary" onclick="saveChild()">Add child</button>
+                </div>
+            </div>
+
+            <div class="section-head" style="margin-top:8px;"><h2 style="font-size:18px;">Waiting Children</h2></div>
+            <div class="waiting-wrap" id="waitingWrap"></div>
+
+            <div class="section-head"><h2 style="font-size:18px;">Schedule Board</h2><div class="sub">4:00 PM – 10:00 PM · 30-minute sessions</div></div>
+            <div class="grid-wrap"><table class="sched" id="schedTable"></table></div>
+        </div>
+
+    </div>
+
+    <!-- specialty-pick modal -->
+    <div class="overlay" id="specialtyModal">
+        <div class="modal">
+            <h3>Which specialty is this session for?</h3>
+            <div class="chip-select" id="specialtyModalChips"></div>
+            <div class="modal-actions">
+                <button class="btn btn-ghost" onclick="closeSpecialtyModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <div id="printArea">
+        <h1>Future Center Schedule</h1>
+        <div class="pdate" id="printDate"></div>
+        <table id="printTable">
+            <thead><tr><th>Time</th><th>Child Name</th><th>Specialty</th><th>Specialist / Trainee</th></tr></thead>
+            <tbody id="printBody"></tbody>
+        </table>
+    </div>
+
+    <script>
+/* ============ CONSTANTS ============ */
+const SPECIALTIES = [
+
+  "نفسي",
+
+  "تخاطب",
+
+  "صعوبات التعلم",
+
+  "تعديل سلوك",
+
+  "تنمية مهارات",
+
+  "مقاييس",
+
+  "إكلينيكي"
+
+];
+const DAY_START = 16*60;   // 4:00 PM in minutes
+const DAY_END   = 22*60;   // 10:00 PM in minutes
+const SLOT = 30;
+const STORE_KEY = "futureCenterData";
+
+/* ============ STATE ============ */
+let state = loadState();
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(raw) return JSON.parse(raw);
+  }catch(e){}
+  return { specialists:[], trainees:[], children:[], assignments:[] };
+}
+function saveState(){ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+
+let editingSpecId = null, editingTrainId = null, editingChildId = null;
+let dragChildId = null;
+let pendingDrop = null; // {personId, personType, personName, time}
+
+/* ============ UTIL ============ */
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function toMin(hhmm){ const [h,m]=hhmm.split(":").map(Number); return h*60+m; }
+function label12(mins){
+  let h = Math.floor(mins/60), m = mins%60;
+  const ap = h>=12 ? "PM":"AM";
+  let h12 = h%12; if(h12===0) h12=12;
+  return `${h12}:${m.toString().padStart(2,"0")} ${ap}`;
+}
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove("show"), 2200);
+}
+
+/* ============ NAV ============ */
+function goTo(view){
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+  document.getElementById("view-"+view).classList.add("active");
+  renderNav(view);
+  if(view==="centerData"){ renderSpecialists(); renderTrainees(); }
+  if(view==="schedule"){ renderChildFormChips(); renderWaiting(); renderGrid(); }
+}
+function renderNav(view){
+  const nav = document.getElementById("navActions");
+  nav.innerHTML = "";
+  if(view!=="home"){
+    const b = document.createElement("button");
+    b.className = "btn btn-ghost"; b.textContent = "← Home";
+    b.onclick = ()=>goTo("home");
+    nav.appendChild(b);
+  }
+}
+function switchTab(btn){
+  document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById(btn.dataset.panel).classList.add("active");
+}
+
+/* ============ SPECIALISTS ============ */
+function renderSpecChips(){
+  const wrap = document.getElementById("specChips");
+  wrap.innerHTML = "";
+  SPECIALTIES.forEach(s=>{
+    const c = document.createElement("span");
+    c.className = "chip"; c.textContent = s; c.dataset.value = s;
+    c.onclick = ()=>c.classList.toggle("selected");
+    wrap.appendChild(c);
+  });
+}
+function saveSpecialist(){
+  const name = document.getElementById("specName").value.trim();
+  const start = document.getElementById("specStart").value;
+  const end = document.getElementById("specEnd").value;
+  const specs = [...document.querySelectorAll("#specChips .chip.selected")].map(c=>c.dataset.value);
+  if(!name){ toast("Please enter a name"); return; }
+  if(!start || !end || toMin(start)>=toMin(end)){ toast("Please check working hours"); return; }
+  if(specs.length===0){ toast("Select at least one specialty"); return; }
+
+  if(editingSpecId){
+    const sp = state.specialists.find(s=>s.id===editingSpecId);
+    sp.name=name; sp.start=start; sp.end=end; sp.specialties=specs;
+  }else{
+    state.specialists.push({ id: uid(), name, start, end, specialties: specs });
+  }
+  saveState();
+  cancelSpecEdit();
+  renderSpecialists();
+  toast("Specialist saved");
+}
+function cancelSpecEdit(){
+  editingSpecId = null;
+  document.getElementById("specFormTitle").textContent = "Add a specialist";
+  document.getElementById("specCancelBtn").style.display = "none";
+  document.getElementById("specName").value = "";
+  document.getElementById("specStart").value = "16:00";
+  document.getElementById("specEnd").value = "22:00";
+  renderSpecChips();
+}
+function editSpecialist(id){
+  const sp = state.specialists.find(s=>s.id===id);
+  if(!sp) return;
+  editingSpecId = id;
+  document.getElementById("specFormTitle").textContent = "Edit specialist";
+  document.getElementById("specCancelBtn").style.display = "inline-flex";
+  document.getElementById("specName").value = sp.name;
+  document.getElementById("specStart").value = sp.start;
+  document.getElementById("specEnd").value = sp.end;
+  renderSpecChips();
+  document.querySelectorAll("#specChips .chip").forEach(c=>{
+    if(sp.specialties.includes(c.dataset.value)) c.classList.add("selected");
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function deleteSpecialist(id){
+  if(!confirm("Remove this specialist? Their scheduled sessions will be freed up.")) return;
+  state.assignments = state.assignments.filter(a=>{
+    if(a.personId===id){ restoreChildSession(a.childId); return false; }
+    return true;
+  });
+  state.specialists = state.specialists.filter(s=>s.id!==id);
+  saveState(); renderSpecialists(); renderWaiting(); renderGrid();
+}
+function renderSpecialists(){
+  renderSpecChips();
+  if(editingSpecId){
+    const sp = state.specialists.find(s=>s.id===editingSpecId);
+    if(sp) document.querySelectorAll("#specChips .chip").forEach(c=>{ if(sp.specialties.includes(c.dataset.value)) c.classList.add("selected"); });
+  }
+  const list = document.getElementById("specialistsList");
+  list.innerHTML = "";
+  if(state.specialists.length===0){
+    list.innerHTML = `<div class="empty-note">No specialists yet — add one above.</div>`;
+    return;
+  }
+  state.specialists.forEach(sp=>{
+    const el = document.createElement("div");
+    el.className = "person-card";
+    el.innerHTML = `
+      <div class="card-actions">
+        <button class="icon-btn" title="Edit" onclick="editSpecialist('${sp.id}')">✎</button>
+        <button class="icon-btn" title="Delete" onclick="deleteSpecialist('${sp.id}')">✕</button>
+      </div>
+      <p class="pname">${sp.name}</p>
+      <div class="phours">${label12(toMin(sp.start))} – ${label12(toMin(sp.end))}</div>
+      <div class="ptags">${sp.specialties.map(s=>`<span class="tag">${s}</span>`).join("")}</div>`;
+    list.appendChild(el);
+  });
+}
+
+/* ============ TRAINEES ============ */
+function saveTrainee(){
+  const name = document.getElementById("trainName").value.trim();
+  const start = document.getElementById("trainStart").value;
+  const end = document.getElementById("trainEnd").value;
+  if(!name){ toast("Please enter a name"); return; }
+  if(!start || !end || toMin(start)>=toMin(end)){ toast("Please check working hours"); return; }
+
+  if(editingTrainId){
+    const t = state.trainees.find(x=>x.id===editingTrainId);
+    t.name=name; t.start=start; t.end=end;
+  }else{
+    state.trainees.push({ id: uid(), name, start, end, specialty: "Psychology" });
+  }
+  saveState();
+  cancelTrainEdit();
+  renderTrainees();
+  toast("Trainee saved");
+}
+function cancelTrainEdit(){
+  editingTrainId = null;
+  document.getElementById("trainFormTitle").textContent = "Add a trainee";
+  document.getElementById("trainCancelBtn").style.display = "none";
+  document.getElementById("trainName").value = "";
+  document.getElementById("trainStart").value = "16:00";
+  document.getElementById("trainEnd").value = "22:00";
+}
+function editTrainee(id){
+  const t = state.trainees.find(x=>x.id===id);
+  if(!t) return;
+  editingTrainId = id;
+  document.getElementById("trainFormTitle").textContent = "Edit trainee";
+  document.getElementById("trainCancelBtn").style.display = "inline-flex";
+  document.getElementById("trainName").value = t.name;
+  document.getElementById("trainStart").value = t.start;
+  document.getElementById("trainEnd").value = t.end;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function deleteTrainee(id){
+  if(!confirm("Remove this trainee? Their scheduled sessions will be freed up.")) return;
+  state.assignments = state.assignments.filter(a=>{
+    if(a.personId===id){ restoreChildSession(a.childId); return false; }
+    return true;
+  });
+  state.trainees = state.trainees.filter(t=>t.id!==id);
+  saveState(); renderTrainees(); renderWaiting(); renderGrid();
+}
+function renderTrainees(){
+  const list = document.getElementById("traineesList");
+  list.innerHTML = "";
+  if(state.trainees.length===0){
+    list.innerHTML = `<div class="empty-note">No trainees yet — add one above.</div>`;
+    return;
+  }
+  state.trainees.forEach(t=>{
+    const el = document.createElement("div");
+    el.className = "person-card";
+    el.innerHTML = `
+      <div class="card-actions">
+        <button class="icon-btn" title="Edit" onclick="editTrainee('${t.id}')">✎</button>
+        <button class="icon-btn" title="Delete" onclick="deleteTrainee('${t.id}')">✕</button>
+      </div>
+      <p class="pname">${t.name}</p>
+      <div class="phours">${label12(toMin(t.start))} – ${label12(toMin(t.end))}</div>
+      <div class="ptags"><span class="tag trainee-tag">Psychology (Trainee)</span></div>`;
+    list.appendChild(el);
+  });
+}
+
+/* ============ CHILDREN / WAITING LIST ============ */
+function renderChildFormChips(){
+  const wrap = document.getElementById("childChips");
+  wrap.innerHTML = "";
+  SPECIALTIES.forEach(s=>{
+    const c = document.createElement("span");
+    c.className = "chip"; c.textContent = s; c.dataset.value = s;
+    c.onclick = ()=>{ c.classList.toggle("selected"); };
+    wrap.appendChild(c);
+  });
+  document.getElementById("childSessions").oninput = updateAvailPreview;
+  document.getElementById("childStart").oninput = updateAvailPreview;
+  updateAvailPreview();
+}
+function updateAvailPreview(){
+  const sessions = parseInt(document.getElementById("childSessions").value)||1;
+  const start = document.getElementById("childStart").value;
+  const prev = document.getElementById("childAvailPreview");
+  if(!start){ prev.textContent = "—"; return; }
+  const startM = toMin(start);
+  const endM = startM + sessions*SLOT;
+  prev.textContent = `${label12(startM)} – ${label12(endM)}`;
+}
+function saveChild(){
+  const name = document.getElementById("childName").value.trim();
+  const sessions = parseInt(document.getElementById("childSessions").value);
+  const start = document.getElementById("childStart").value;
+  const specs = [...document.querySelectorAll("#childChips .chip.selected")].map(c=>c.dataset.value);
+  if(!name){ toast("Please enter a child name"); return; }
+  if(!sessions || sessions<1){ toast("Sessions must be at least 1"); return; }
+  if(!start){ toast("Please choose a starting time"); return; }
+  if(specs.length===0){ toast("Select at least one required specialty"); return; }
+
+  const startM = toMin(start);
+  const endM = startM + sessions*SLOT;
+
+  if(editingChildId){
+    const c = state.children.find(x=>x.id===editingChildId);
+    const usedSessions = c.sessionsNeeded - c.remaining;
+    c.name=name; c.specialties=specs; c.sessionsNeeded=sessions; c.startMin=startM; c.endMin=endM;
+    c.remaining = Math.max(sessions - usedSessions, 0);
+  }else{
+    state.children.push({
+      id: uid(), name, specialties: specs, sessionsNeeded: sessions,
+      startMin: startM, endMin: endM, remaining: sessions
+    });
+  }
+  saveState();
+  cancelChildEdit();
+  renderWaiting();
+  renderGrid();
+  toast("Child added to waiting list");
+}
+function cancelChildEdit(){
+  editingChildId = null;
+  document.getElementById("childFormTitle").textContent = "Add a child";
+  document.getElementById("childCancelBtn").style.display = "none";
+  document.getElementById("childName").value = "";
+  document.getElementById("childSessions").value = "1";
+  document.getElementById("childStart").value = "17:00";
+  renderChildFormChips();
+}
+function editChild(id){
+  const c = state.children.find(x=>x.id===id);
+  if(!c) return;
+  editingChildId = id;
+  document.getElementById("childFormTitle").textContent = "Edit child";
+  document.getElementById("childCancelBtn").style.display = "inline-flex";
+  document.getElementById("childName").value = c.name;
+  document.getElementById("childSessions").value = c.sessionsNeeded;
+  document.getElementById("childStart").value = minToHHMM(c.startMin);
+  renderChildFormChips();
+  document.querySelectorAll("#childChips .chip").forEach(ch=>{ if(c.specialties.includes(ch.dataset.value)) ch.classList.add("selected"); });
+  updateAvailPreview();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function minToHHMM(mins){
+  const h = Math.floor(mins/60).toString().padStart(2,"0");
+  const m = (mins%60).toString().padStart(2,"0");
+  return `${h}:${m}`;
+}
+function deleteChild(id){
+  if(!confirm("Remove this child and any of their scheduled sessions?")) return;
+  state.assignments = state.assignments.filter(a=>a.childId!==id);
+  state.children = state.children.filter(c=>c.id!==id);
+  saveState(); renderWaiting(); renderGrid();
+}
+function restoreChildSession(childId){
+  const c = state.children.find(x=>x.id===childId);
+  if(c) c.remaining = Math.min(c.remaining+1, c.sessionsNeeded);
+}
+function renderWaiting(){
+  const wrap = document.getElementById("waitingWrap");
+  wrap.innerHTML = "";
+  if(state.children.length===0){
+    wrap.innerHTML = `<div class="empty-note" style="min-width:100%;">No children added yet — use the form above.</div>`;
+    return;
+  }
+  state.children.forEach(c=>{
+    const done = c.remaining<=0;
+    const started = c.remaining < c.sessionsNeeded;
+    const statusClass = done ? "status-done" : (started ? "status-progress" : "status-pending");
+    const statusText = done ? `${c.sessionsNeeded}/${c.sessionsNeeded} sessions completed` : `${c.sessionsNeeded-c.remaining}/${c.sessionsNeeded} sessions completed`;
+    const el = document.createElement("div");
+    el.className = `child-card ${statusClass}`;
+    el.draggable = c.remaining>0;
+    el.dataset.childId = c.id;
+    el.innerHTML = `
+      <button class="icon-btn remove-child" title="Remove" onclick="deleteChild('${c.id}')">✕</button>
+      <p class="cname">${c.name}</p>
+      <div class="cspecs">${c.specialties.join(" + ")}</div>
+      <div class="crow"><span>Available</span><b>${label12(c.startMin)} – ${label12(c.endMin)}</b></div>
+      <div class="crow"><span>Sessions</span><b>${c.sessionsNeeded}</b></div>
+      <div class="crow"><span>Remaining</span><b>${c.remaining}</b></div>
+      <span class="status-pill">${statusText}</span>
+    `;
+    el.addEventListener("dragstart", e=>{
+      if(c.remaining<=0){ e.preventDefault(); return; }
+      dragChildId = c.id;
+      el.classList.add("dragging");
+      e.dataTransfer.setData("text/plain", c.id);
+    });
+    el.addEventListener("dragend", ()=>{ el.classList.remove("dragging"); dragChildId=null; });
+    el.addEventListener("click", (e)=>{ if(e.target.closest(".remove-child")) return; editChild(c.id); });
+    wrap.appendChild(el);
+  });
+}
+
+/* ============ SCHEDULE GRID ============ */
+function allPeople(){
+  const specs = state.specialists.map(s=>({ id:s.id, name:s.name, type:"specialist", start:s.start, end:s.end, specialties:s.specialties }));
+  const trains = state.trainees.map(t=>({ id:t.id, name:t.name, type:"trainee", start:t.start, end:t.end, specialties:[t.specialty] }));
+  return [...specs, ...trains];
+}
+function timeSlots(){
+  const arr = [];
+  for(let m=DAY_START; m<DAY_END; m+=SLOT) arr.push(m);
+  return arr;
+}
+function findAssignment(personId, time){
+  return state.assignments.find(a=>a.personId===personId && a.time===time);
+}
+function renderGrid(){
+  const table = document.getElementById("schedTable");
+  const people = allPeople();
+  const slots = timeSlots();
+  table.innerHTML = "";
+
+  const thead = document.createElement("thead");
+  const trh = document.createElement("tr");
+  trh.innerHTML = `<th class="time-col">Time</th>`;
+  people.forEach(p=>{
+    const th = document.createElement("th");
+    th.innerHTML = `${p.name}<span class="role-label">${p.type==="trainee"?"Trainee · Psychology":p.specialties.join(", ")}</span>`;
+    trh.appendChild(th);
+  });
+  if(people.length===0){
+    const th = document.createElement("th");
+    th.textContent = "Add specialists or trainees in Center Data";
+    trh.appendChild(th);
+  }
+  thead.appendChild(trh);
+  table.appendChild(thead);
+
+  const tbody = document.createElement("tbody");
+  slots.forEach(time=>{
+    const tr = document.createElement("tr");
+    const tdTime = document.createElement("td");
+    tdTime.className = "time-cell";
+    tdTime.textContent = label12(time);
+    tr.appendChild(tdTime);
+
+    if(people.length===0){
+      const td = document.createElement("td");
+      td.className = "slot-cell";
+      td.innerHTML = `<div class="slot-empty">—</div>`;
+      tr.appendChild(td);
+    }
+
+    people.forEach(p=>{
+      const td = document.createElement("td");
+      td.className = "slot-cell";
+      const available = time>=toMin(p.start) && (time+SLOT)<=toMin(p.end);
+      if(!available){
+        td.classList.add("unavailable");
+        td.innerHTML = `<div class="slot-empty">Off hours</div>`;
+        tr.appendChild(td);
+        return;
+      }
+      const a = findAssignment(p.id, time);
+      if(a){
+        td.innerHTML = `
+          <div class="slot-filled">
+            <span class="rm">✕</span>
+            <b>${a.childName}</b>
+            <div class="spec-line">${a.specialty}</div>
+            <div class="spec-line">${label12(time)} – ${label12(time+SLOT)}</div>
+          </div>`;
+        td.querySelector(".slot-filled").addEventListener("click", ()=>removeAssignment(a));
+      }else{
+        td.innerHTML = `<div class="slot-empty">Empty slot</div>`;
+      }
+      td.addEventListener("dragover", e=>{ e.preventDefault(); td.classList.add("dragover"); });
+      td.addEventListener("dragleave", ()=>td.classList.remove("dragover"));
+      td.addEventListener("drop", e=>{
+        e.preventDefault(); td.classList.remove("dragover");
+        const childId = e.dataTransfer.getData("text/plain") || dragChildId;
+        handleDrop(childId, p, time);
+      });
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+}
+
+function removeAssignment(a){
+  if(!confirm(`Remove ${a.childName}'s session with ${a.personName} at ${label12(a.time)}?`)) return;
+  state.assignments = state.assignments.filter(x=>x!==a);
+  restoreChildSession(a.childId);
+  saveState(); renderGrid(); renderWaiting();
+}
+
+function handleDrop(childId, person, time){
+  const child = state.children.find(c=>c.id===childId);
+  if(!child){ return; }
+  if(child.remaining<=0){ toast(`${child.name} already has all sessions scheduled.`); return; }
+  if(time<child.startMin || (time+SLOT)>child.endMin){ toast(`This time is outside ${child.name}'s available window.`); return; }
+  if(findAssignment(person.id, time)){ toast("This specialist is already booked at that time."); return; }
+  if(state.assignments.some(a=>a.childId===child.id && a.time===time)){ toast(`${child.name} already has a session at that time.`); return; }
+
+  const matches = child.specialties.filter(s=>person.specialties.includes(s));
+  if(matches.length===0){
+    toast(`${person.name} doesn't cover ${child.name}'s required specialties.`);
+    return;
+  }
+  if(matches.length===1){
+    commitAssignment(child, person, time, matches[0]);
+  }else{
+    openSpecialtyModal(child, person, time, matches);
+  }
+}
+
+function commitAssignment(child, person, time, specialty){
+  state.assignments.push({
+    id: uid(), childId: child.id, childName: child.name,
+    personId: person.id, personName: person.name, personType: person.type,
+    time, specialty
+  });
+  child.remaining -= 1;
+  saveState();
+  renderGrid(); renderWaiting();
+  toast(`${child.name} scheduled with ${person.name} at ${label12(time)}`);
+}
+
+/* ---- specialty choice modal ---- */
+function openSpecialtyModal(child, person, time, options){
+  pendingDrop = { child, person, time };
+  const wrap = document.getElementById("specialtyModalChips");
+  wrap.innerHTML = "";
+  options.forEach(s=>{
+    const c = document.createElement("span");
+    c.className = "chip"; c.textContent = s;
+    c.onclick = ()=>{
+      closeSpecialtyModal();
+      commitAssignment(pendingDrop.child, pendingDrop.person, pendingDrop.time, s);
+    };
+    wrap.appendChild(c);
+  });
+  document.getElementById("specialtyModal").classList.add("show");
+}
+function closeSpecialtyModal(){
+  document.getElementById("specialtyModal").classList.remove("show");
+  pendingDrop = null;
+}
+
+/* ============ PRINT ============ */
+function printSchedule(){
+  const body = document.getElementById("printBody");
+  body.innerHTML = "";
+  const sorted = [...state.assignments].sort((a,b)=> a.time-b.time || a.personName.localeCompare(b.personName));
+  if(sorted.length===0){
+    body.innerHTML = `<tr><td colspan="4">No sessions scheduled yet.</td></tr>`;
+  }else{
+    sorted.forEach(a=>{
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${label12(a.time)} – ${label12(a.time+SLOT)}</td><td>${a.childName}</td><td>${a.specialty}</td><td>${a.personName}${a.personType==="trainee"?" (Trainee)":""}</td>`;
+      body.appendChild(tr);
+    });
+  }
+  document.getElementById("printDate").textContent = new Date().toLocaleDateString(undefined,{weekday:"long", year:"numeric", month:"long", day:"numeric"});
+  window.print();
+}
+
+/* ============ INIT ============ */
+renderSpecChips();
+renderChildFormChips();
+goTo("home");
+    </script>
+</body>
+</html>
